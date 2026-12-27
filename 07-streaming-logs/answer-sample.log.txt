@@ -1,0 +1,6 @@
+INFO Loaded
+ERROR First failure
+ERROR
+WARN Retrying
+ERROR Second failure
+ERROR Third failure

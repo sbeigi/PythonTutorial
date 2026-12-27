@@ -1,0 +1,5 @@
+[
+  {"name": "api", "delay": 0.01, "healthy": true},
+  {"name": "db", "delay": 0.30, "healthy": true},
+  {"name": "cache", "delay": 0.02, "healthy": false}
+]
