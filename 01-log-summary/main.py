@@ -6,14 +6,17 @@ def valid_logs(lines):
     return messages
 
 def summarize_logs(lines):
-    summery = {"INFO": 0, "ERROR": 0, "WARN": 0}
+    summery = {}
     for line in lines:
-        if "error" in line.lower():
-            summery["ERROR"] = summery["ERROR"]+1
-        elif "info" in line.lower():
-            summery["INFO"] = summery["INFO"]+1
-        elif "warn" in line.lower():
-            summery["WARN"] = summery["WARN"]+1
+        splited = line.split(maxsplit=1)
+
+        if(len(splited)) != 2:
+            continue
+
+        if(splited[0].lower() not in ("info","warn","error")):
+            continue
+
+        summery[splited[0].upper()] = summery.get(splited[0].upper(),0)+1
             
     return summery
 
